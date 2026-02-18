@@ -1,0 +1,27 @@
+# Tools & Environment
+
+## This machine
+- Host: ${AGENT_NAME}'s Mac (Apple Silicon)
+- Workspace: ${OPENCLAW_WORKSPACE}
+- Timezone: ${OWNER_TIMEZONE}
+
+## SSH hosts
+<!-- Add hosts you regularly connect to -->
+<!-- Format: - name: user@host (purpose) -->
+
+## Local paths
+<!-- Frequently referenced directories -->
+- Notes: ${OBSIDIAN_VAULT_PATH}
+- Workspace: ${OPENCLAW_WORKSPACE}
+
+## Device conventions
+<!-- How this setup differs from a generic OpenClaw install -->
+- iMessage is the primary channel — all responses should be plain text (no markdown rendering)
+- BlueBubbles bridges Messages.app on localhost:1234
+- Morning heartbeat delivers via iMessage at ${BRIEF_TIME}
+
+## Tool notes
+<!-- Quirks, tips, or reminders about specific tools -->
+- Web search: Brave Search API (2,000 free queries/month — be judicious)
+- Browser: Chromium instance — use for pages that need JS rendering
+- Exec: Full shell access — always describe destructive commands before running them

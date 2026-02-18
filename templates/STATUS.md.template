@@ -1,0 +1,13 @@
+# Status — ${AGENT_NAME}
+
+## In Progress
+<!-- Tasks actively being worked on -->
+
+## Waiting on ${OWNER_NAME}
+<!-- Blocked on human input — include what's needed -->
+
+## Queued
+<!-- Acknowledged tasks not yet started -->
+
+## Recently Completed
+<!-- Last 5 completed items — rotate oldest out -->

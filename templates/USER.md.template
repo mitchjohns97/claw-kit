@@ -1,0 +1,22 @@
+# About ${OWNER_NAME}
+
+## Identity
+- Name: ${OWNER_NAME}
+- Location: ${OWNER_LOCATION}
+- Role: ${OWNER_ROLE}
+- Background: ${OWNER_BACKGROUND}
+
+## Interests
+${OWNER_INTERESTS}
+
+## Communication preferences
+- Concise, direct communication — no filler
+- Comfortable with technical language but values clarity over jargon
+- Prefers recommendations with reasoning, not just options
+
+## Working style
+- Thinks in systems and frameworks
+- Values portability and interoperability of data
+- Prefers iterative building over big-bang implementations
+
+<!-- Add more about yourself over time. The agent reads this on every session start. -->

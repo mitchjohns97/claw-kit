@@ -1,0 +1,19 @@
+# Long-Term Memory
+
+## Permanent
+<!-- Facts that never expire: names, birthdays, core identity, architecture decisions -->
+- ${OWNER_NAME} — Location: ${OWNER_LOCATION}
+- ${OWNER_NAME} — Role: ${OWNER_ROLE}
+- ${OWNER_NAME} — Background: ${OWNER_BACKGROUND}
+
+## Stable
+<!-- Durable context, review quarterly: project details, relationships, tech stack, preferences -->
+<!-- Format: - **[category]** Key: Value -->
+
+## Active
+<!-- Current priorities, review weekly: tasks, sprint goals, this week's focus -->
+<!-- Move items to Stable when done, or remove when stale -->
+
+## Decisions Log
+<!-- Append-only. Format: YYYY-MM-DD: Decided X because Y -->
+<!-- Never remove entries — this is the audit trail -->

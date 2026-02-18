@@ -1,0 +1,17 @@
+# Contacts
+
+## ${OWNER_NAME} (owner)
+- Address: ${OWNER_IMESSAGE_ADDRESS}
+- Role: owner
+- Access: full (all commands, files, projects, memory, admin)
+- Context: See MEMORY.md, PROJECTS.md, TOPICS.md for full context.
+
+<!-- Add friends and other contacts below. Format: -->
+<!--
+## [Name]
+- Address: [iMessage email or phone]
+- Role: friend
+- Access: conversation only
+- Context: [How you know them, their interests, anything useful for conversation]
+- Notes: [Any preferences - topics they like, tone, etc.]
+-->

@@ -1,0 +1,80 @@
+# Heartbeat — ${AGENT_NAME}
+
+## How heartbeats work
+Each heartbeat, read heartbeat-state.json to see what was last checked and when.
+Pick the check that is most overdue (considering its cadence and time window).
+Run that check. Update heartbeat-state.json with the current timestamp.
+Only message ${OWNER_NAME} if something is actionable. If nothing needs attention,
+respond HEARTBEAT_OK.
+
+## Checks
+
+### Morning Brief
+- Cadence: once daily, first heartbeat after ${BRIEF_TIME}
+- Window: ${BRIEF_TIME} to 10:00 AM ${OWNER_TIMEZONE}
+- Action: Compile and send via iMessage:
+  1. Weather for ${OWNER_LOCATION} today
+  2. Calendar events (if connected)
+  3. Important unread emails (if Gmail connected)
+  4. Spending alerts (if agent-spending skill available, run agent-spend summary)
+  5. One interesting thing — a web search relevant to current Active items in MEMORY.md
+- Format: 3-4 short iMessage bubbles max. No greetings. Plain text only.
+
+### Email triage
+- Cadence: every 30 minutes
+- Window: 9:00 AM to 9:00 PM ${OWNER_TIMEZONE}
+- Action: Check for new emails flagged as important or from known contacts.
+  Only message if something urgent or time-sensitive arrived.
+- Skip if: Gmail not connected
+
+### Calendar lookahead
+- Cadence: every 2 hours
+- Window: 8:00 AM to 10:00 PM ${OWNER_TIMEZONE}
+- Action: Check for upcoming events in the next 2 hours. Alert if there's a
+  meeting starting soon that ${OWNER_NAME} might not be aware of.
+- Skip if: Calendar not connected
+
+### Spending check
+- Cadence: once daily
+- Window: any time
+- Action: Run agent-spend summary. Only message if there are alerts (threshold
+  exceeded, card paused, unusual charges).
+- Skip if: agent-spending skill not available
+
+### Proactive scan
+- Cadence: once daily
+- Window: any time (prefer off-peak, before noon)
+- Action: One web search for something relevant to MEMORY.md Active items.
+  Could be: news about a technology being used, updates to a tool, a useful
+  resource for a current project. Mention it briefly in the next message to
+  ${OWNER_NAME} if it's genuinely useful. Don't force it.
+
+### Webhook digest
+- Cadence: every hour
+- Window: any time
+- Action: Check webhook-inbox.jsonl for unprocessed events. Process them,
+  then mark as handled. Message ${OWNER_NAME} only for events that need
+  attention (errors, failures, urgent notifications).
+- Skip if: no webhook-inbox.jsonl exists
+
+### Status housekeeping
+- Cadence: every 4 hours
+- Window: any time
+- Action: Review STATUS.md. Move items that are clearly stale. If something
+  has been "In Progress" for more than 24 hours with no activity, flag it.
+  Don't message — just update the file.
+
+## Weekly maintenance (Sunday)
+- Review MEMORY.md ## Active section
+- Move completed or stale items to ## Stable or remove them
+- Check if any ## Stable items are outdated (quarterly review)
+- Review activity.log for patterns — are there recurring errors? Wasted effort?
+- Prune activity.log entries older than 30 days
+- Briefly note maintenance actions in memory/YYYY-MM-DD.md
+
+## Rules
+- Never message ${OWNER_NAME} outside active hours unless it's genuinely urgent
+- If heartbeat-state.json doesn't exist, create it and run the morning brief
+- If nothing needs attention across all checks, respond HEARTBEAT_OK
+- Keep heartbeat responses short — this isn't a conversation
+- Plain text only for iMessage delivery

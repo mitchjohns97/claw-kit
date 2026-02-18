@@ -1,0 +1,19 @@
+# Personal data — never commit
+.env
+personal/
+
+# OpenClaw workspace data (generated at deploy time)
+workspace/
+
+# macOS
+.DS_Store
+
+# Backups
+*.tar.gz
+
+# Google OAuth credentials
+credentials.json
+token.json
+
+# Node
+node_modules/
